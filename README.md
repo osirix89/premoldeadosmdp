@@ -1,5 +1,7 @@
 # El Patagónico V6 — sitio autoadministrable
 
+Configuración de publicación actualizada.
+
 ## Probar en tu PC
 Desde esta carpeta: `python3 herramientas/build.py` y luego `python3 -m http.server 8000 --bind 127.0.0.1 --directory dist`. Abrir http://localhost:8000. El panel remoto requiere OAuth.
 
