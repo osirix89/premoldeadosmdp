@@ -5,7 +5,7 @@ Desde esta carpeta: `python3 herramientas/build.py` y luego `python3 -m http.ser
 
 ## Publicar con GitHub y Netlify (una sola vez)
 1. Crear un repositorio privado en https://github.com/new, por ejemplo `el-patagonico`, rama `main`. Subir el contenido de esta carpeta, no el ZIP ni `dist` (usar Git o Upload files). No subir secretos.
-2. Editar `admin/config.yml`: reemplazar `CONFIGURAR/REPOSITORIO` por `TU_USUARIO/el-patagonico`. Si la rama es otra, modificar `branch`. Guardar (commit).
+2. Editar `admin/config.yml`: reemplazar `osirix89/premoldeadosmdp` por `TU_USUARIO/el-patagonico`. Si la rama es otra, modificar `branch`. Guardar (commit).
 3. En Netlify, usar el proyecto existente para conservar su URL: Project configuration > Build & deploy > Continuous deployment > Link repository (si no existe, crear proyecto Import an existing project). Autorizar GitHub y elegir el repositorio. Build command `python3 herramientas/build.py`; publish directory `dist`; rama `main`. Netlify detecta netlify.toml. No usar Drop para las siguientes actualizaciones: no ejecuta el build.
 4. En https://github.com/settings/developers > OAuth Apps > New OAuth App: nombre El Patagónico CMS, Homepage URL = URL real de Netlify, Authorization callback URL = https://api.netlify.com/auth/done. Registrar y generar Client Secret.
 5. En Netlify, Project configuration > Security > OAuth > Authentication providers > Install provider > GitHub. Pegar Client ID y Client Secret allí (nunca en archivos ni chats). Guardar.
