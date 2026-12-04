@@ -1,0 +1,41 @@
+backend:
+  name: github
+  repo: CONFIGURAR/REPOSITORIO
+  branch: main
+  base_url: https://api.netlify.com
+  auth_endpoint: auth
+locale: es
+media_folder: images_1
+public_folder: /images_1
+collections:
+  - name: sitio
+    label: Sitio web
+    files:
+      - name: principal
+        label: Página principal y galería
+        file: content/site.json
+        format: json
+        fields:
+          - {label: Título SEO, name: title, widget: string}
+          - {label: Descripción SEO, name: description, widget: text}
+          - {label: Zona, name: location, widget: string}
+          - {label: Presentación, name: lead, widget: text}
+          - {label: Detalles, name: details, widget: text}
+          - {label: Referencias, name: references, widget: text}
+          - {label: Teléfono (10 dígitos), name: phone, widget: string, pattern: ['^[0-9]{10}$', 'Ingresá 10 dígitos sin espacios']}
+          - {label: YouTube, name: youtube, widget: string}
+          - {label: Facebook, name: facebook, widget: string}
+          - {label: Instagram, name: instagram, widget: string}
+          - label: Fotografías (orden de aparición)
+            name: photos
+            widget: list
+            fields:
+              - {label: Imagen, name: url, widget: image, choose_url: false}
+              - {label: Descripción de la obra (texto alternativo), name: title, widget: string}
+          - label: Videos de YouTube
+            name: videos
+            widget: list
+            required: false
+            fields:
+              - {label: ID del video (11 caracteres), name: id, widget: string, pattern: ['^[A-Za-z0-9_-]{11}$', 'Ingresá el ID de YouTube']}
+              - {label: Título, name: title, widget: string}

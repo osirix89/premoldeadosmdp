@@ -1,0 +1,20 @@
+<!--
+  Isotipo de Premoldeados el Patagonico.
+  Combina los dos elementos centrales de la identidad de la empresa:
+  una hilera de paneles premoldeados con su viga horizontal (el
+  producto real que fabrican e instalan, tal como se ve en las fotos
+  de la galeria) y una silueta de cordillera detras (la Patagonia
+  del nombre). Mismo trazo que .title-icon svg en el header del sitio,
+  fijado aqui en el verde de marca porque un favicon no tiene acceso
+  a las variables CSS del sitio.
+-->
+<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <g transform="translate(0, 12)">
+    <polyline points="6,19 16,6 23,12 32,2 41,12 48,7 58,19" stroke="#4a7c3a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="7" y1="28" x2="57" y2="28" stroke="#4a7c3a" stroke-width="2.2" stroke-linecap="round"/>
+    <rect x="8" y="21" width="10" height="14" rx="1.2" stroke="#4a7c3a" stroke-width="3"/>
+    <rect x="21" y="21" width="10" height="14" rx="1.2" stroke="#4a7c3a" stroke-width="3"/>
+    <rect x="34" y="21" width="10" height="14" rx="1.2" stroke="#4a7c3a" stroke-width="3"/>
+    <rect x="47" y="21" width="10" height="14" rx="1.2" stroke="#4a7c3a" stroke-width="3"/>
+  </g>
+</svg>
