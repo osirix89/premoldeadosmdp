@@ -149,7 +149,7 @@ async function generateDynamicMediaList(category) {
         if (!Array.isArray(photos)) throw new Error('Formato inválido');
         for (const photo of photos) {
             if (typeof photo.url === 'string' && /^images_1\/[a-zA-Z0-9_.%~()-]+\.(jpg|jpeg|png|webp)$/i.test(photo.url)) {
-                dynamicList.push({type:'image',url:photo.url,title:typeof photo.title==='string'?photo.title:'Obra de El Patagónico',category});
+                dynamicList.push({type:'image',url:photo.url,title:typeof photo.title==='string'?photo.title:'Obra de El Patagónico',width:photo.width,height:photo.height,category});
             }
         }
         manifestLoaded = true;
@@ -282,9 +282,12 @@ function createCarousel(category) {
             mediaElement = document.createElement('img');
             mediaElement.alt = media.title;
             mediaElement.title = media.title;
+            mediaElement.decoding = 'async';
+            if (Number.isInteger(media.width) && media.width > 0) mediaElement.width = media.width;
+            if (Number.isInteger(media.height) && media.height > 0) mediaElement.height = media.height;
         } else if (media.type === 'youtube') {
             mediaElement = document.createElement('iframe');
-            mediaElement.src = `https://www.youtube.com/embed/${media.id}?rel=0&modestbranding=1&showinfo=0&autoplay=0`;
+            mediaElement.dataset.src = `https://www.youtube.com/embed/${media.id}?rel=0&modestbranding=1&showinfo=0&autoplay=0`;
             mediaElement.frameBorder = '0';
             mediaElement.allow = 'accelerometer; encrypted-media; gyroscope; picture-in-picture';
             mediaElement.allowFullscreen = true;
@@ -295,20 +298,8 @@ function createCarousel(category) {
         if (mediaElement) {
             mediaElement.style.display = 'none';
             
-            let progress = 0;
-            const progressInterval = setInterval(() => {
-                if (progress < 90) {
-                    progress += Math.random() * 10;
-                    const progressFill = document.getElementById(`progress-${category}-${index}`);
-                    if (progressFill) {
-                        progressFill.style.width = progress + '%';
-                    }
-                }
-            }, 200);
-            
             if (media.type === 'image') {
                 mediaElement.onload = function() {
-                    clearInterval(progressInterval);
                     this.style.display = 'block';
                     this.classList.add('loaded');
                     placeholder.style.display = 'none';
@@ -320,19 +311,19 @@ function createCarousel(category) {
                 };
                 
                 mediaElement.onerror = function() {
-                    clearInterval(progressInterval);
                     console.warn(`❌ Imagen no encontrada: ${media.url}`);
                     
+                    this.onerror = null;
                     this.src = 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTIwMCIgaGVpZ2h0PSI2MDAiIHZpZXdCb3g9IjAgMCAxMjAwIDYwMCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjEyMDAiIGhlaWdodD0iNjAwIiBmaWxsPSIjMWExYTFhIi8+CjxwYXRoIGQ9Ik00MDAgMjAwTDgwMCAyMDBMODAwIDQwMEw0MDAgNDAwTDQwMCAyMDBaIiBmaWxsPSIjNGE3YzNhIiBmaWxsLW9wYWNpdHk9IjAuMiIvPgo8Y2lyY2xlIGN4PSI2MDAiIGN5PSIzMDAiIHI9IjYwIiBmaWxsPSIjOGI3MzU1IiBmaWxsLW9wYWNpdHk9IjAuMyIvPgo8dGV4dCB4PSI2MDAiIHk9IjM1MCIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI2U4ZThlOCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjI0Ij5QcmVtb2xkZWFkb3M8L3RleHQ+Cjwvc3ZnPg==';
                     this.style.display = 'block';
                     this.classList.add('loaded');
                     placeholder.style.display = 'none';
                 };
                 
-                mediaElement.src = media.url;
+                mediaElement.dataset.src = media.url;
             } else if (media.type === 'youtube') {
                 mediaElement.onload = function() {
-                    clearInterval(progressInterval);
+                    if (this.dataset.src) return;
                     this.style.display = 'block';
                     this.classList.add('loaded');
                     placeholder.style.display = 'none';
@@ -522,6 +513,12 @@ function updateCarousel(category) {
     const carousel = carousels[category];
     if (!carousel || !carousel.slideElement) return;
     
+    const activeMedia = carousel.slideElement.querySelector(`.media-container[data-index="${carousel.currentSlide}"] [data-src]`);
+    if (activeMedia) {
+        const source = activeMedia.dataset.src;
+        delete activeMedia.dataset.src;
+        activeMedia.src = source;
+    }
     const slideWidth = carousel.slideElement.clientWidth;
     carousel.slideElement.style.transform = `translateX(${-slideWidth * carousel.currentSlide}px)`;
     
