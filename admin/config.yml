@@ -1,9 +1,10 @@
 backend:
   name: github
-  repo: CONFIGURAR/REPOSITORIO
+  repo: osirix/premoldeadosmdp
   branch: main
   base_url: https://api.netlify.com
   auth_endpoint: auth
+  auth_scope: repo
 locale: es
 media_folder: images_1
 public_folder: /images_1
